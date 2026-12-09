@@ -122,8 +122,8 @@ def og_card() -> None:
     d.text((866, 196), "58.6", font=serif_b(50), fill=NAVY)
     d.text((1004, 224), "/ 100", font=mono(21), fill=FAINT)
 
-    bars = [(1, 0.97, "ok"), (2, 0.96, "ok"), (3, 0.95, "ok"), (4, 0.96, "ok"),
-            (5, 0.98, "ok"), (6, 0.94, "ok"), (7, 0.94, "ok"), (8, 0.95, "ok")]
+    bars = [(1, 0.85, "mid"), (2, 0.96, "ok"), (3, 0.95, "ok"), (4, 0.96, "ok"),
+            (5, 0.97, "ok"), (6, 0.94, "ok"), (7, 0.82, "mid"), (8, 0.95, "ok")]
     y = 288
     for num, ratio, kind in bars:
         d.text((770, y - 1), f"{num:02d}", font=mono(13), fill=MUT)
