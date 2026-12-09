@@ -89,7 +89,7 @@ const T = {
         `계층은 총류 ${NF.format(r.stats.levelCounts[0])}·계열 ${NF.format(r.stats.levelCounts[1])}·철 ${NF.format(r.stats.levelCounts[2])}·건 ${NF.format(r.stats.levelCounts[3])}이고, 최대 깊이는 ${r.stats.maxDepth}, 부모가 목록에 없는 행은 ${NF.format(r.stats.orphans)}건입니다. 접근조건이 비공개·부분공개인 행은 ${NF.format(r.stats.closed)}건입니다.`,
         `지적은 모두 ${NF.format(r.findings.length)}가지(높음 ${NF.format(r.stats.highCount)}·보통 ${NF.format(r.stats.medCount)}·낮음 ${NF.format(r.stats.lowCount)})입니다. 기록별 평균 ${d1(r.stats.rawScore)}점에서 높은 지적이 있는 기록 ${NF.format(r.stats.highRecords)}건의 비율만큼 ${d1(r.stats.penalty)}점을 빼 최종 ${r.score.toFixed(1)} ${r.grade}입니다.`,
         r.stats.worst ? `가장 낮은 행은 ${r.stats.worst.id} “${r.stats.worst.title}” ${d1(r.stats.worst.score)}점이고, 가장 많이 잃은 신호는 ${lost.slice(0, 3).map((x) => `${AXES.find((s) => s.key === x.k).ko} ${d1(x.lost)}점`).join(" · ") || "없음"}입니다.` : "",
-        "이 도구는 목록에 적힌 값만 봅니다. 기록물의 실제 소재, 기술 내용의 정확성, 접근조건의 법령 적합성은 확인하지 못합니다. 기준은 「공공기록물 관리에 관한 법률」 제20조·제21조와 같은 법 시행령 제26조, 국가기록원의 기록물 기술 규칙입니다.",
+        "이 도구는 목록에 적힌 값만 봅니다. 기록물의 실제 소재, 기술 내용의 정확성, 접근조건의 법령 적합성은 확인하지 못합니다. 기준은 「공공기록물 관리에 관한 법률」 제18조·제38조의2와 같은 법 시행령 제22~24조, 국가기록원의 기록물 기술 규칙입니다.",
       ].filter(Boolean);
     },
     savedMd: "Markdown을 저장했습니다.",
@@ -171,7 +171,7 @@ const T = {
         `The hierarchy holds ${NF.format(r.stats.levelCounts[0])} fonds, ${NF.format(r.stats.levelCounts[1])} series, ${NF.format(r.stats.levelCounts[2])} files and ${NF.format(r.stats.levelCounts[3])} items; the deepest path is ${r.stats.maxDepth}, and ${NF.format(r.stats.orphans)} rows name a parent that is not in the list. ${NF.format(r.stats.closed)} rows are closed or partially open.`,
         `${NF.format(r.findings.length)} kinds of finding were raised (${NF.format(r.stats.highCount)} high, ${NF.format(r.stats.medCount)} medium, ${NF.format(r.stats.lowCount)} low). From the row average of ${d1(r.stats.rawScore)}, ${d1(r.stats.penalty)} points were deducted for the share of rows with a high finding, leaving ${r.score.toFixed(1)} ${r.grade}.`,
         r.stats.worst ? `The lowest row is ${r.stats.worst.id} “${r.stats.worst.title}” at ${d1(r.stats.worst.score)}; the signals that lost the most are ${lost.slice(0, 3).map((x) => `${AXES.find((s) => s.key === x.k).en} ${d1(x.lost)} pts`).join(" · ") || "none"}.` : "",
-        "This tool sees only the values written in the finding aid. It cannot verify where the record actually is, whether the description matches its contents, or whether the access decision follows the law. The rules follow Articles 20 and 21 of the Public Records Management Act, Article 26 of its Enforcement Decree and the National Archives' description rules.",
+        "This tool sees only the values written in the finding aid. It cannot verify where the record actually is, whether the description matches its contents, or whether the access decision follows the law. The rules follow Articles 18 and 38-2 of the Public Records Management Act, Articles 22 to 24 of its Enforcement Decree and the National Archives' description rules.",
       ].filter(Boolean);
     },
     savedMd: "Markdown saved.",
