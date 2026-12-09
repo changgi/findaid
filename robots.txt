@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://changgi.github.io/findaid/sitemap.xml

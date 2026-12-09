@@ -1,0 +1,13 @@
+{
+  "name": "findaid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Findaid — 다계층 기록물 기술(목록)의 계층·식별자·제목·연도·생산자·범위와 내용·접근조건·수량을 여덟 신호로 판정하는 정적 도구 (KO/EN, 전송 0)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/findaid.test.js",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  }
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Findaid — 이 목록은 기록을 찾아갈 수 있게 하는가</title>
+<meta name="description" content="다계층 기록물 기술(목록)을 붙여넣으면 기록마다 계층·식별자·제목·연도 범위·생산자·범위와 내용·접근조건·수량을 여덟 신호로 견주어 찾아갈 수 없는 자리를 행 번호로 짚어 줍니다. 목록은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/findaid/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Findaid">
+<meta property="og:title" content="이 목록은 기록을 찾아갈 수 있게 하는가">
+<meta property="og:description" content="계층·식별자·제목·연도·생산자·범위와 내용·접근조건·수량을 여덟 신호로. 목록은 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/findaid/">
+<meta property="og:image" content="https://changgi.github.io/findaid/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Findaid 화면 — 계층 목록과 점수">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Findaid — 이 목록은 기록을 찾아갈 수 있게 하는가">
+<meta name="twitter:description" content="찾아갈 수 없는 자리를 행 번호로. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/findaid/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a4b1f; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#input">목록 넣기로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Findaid 홈">
+      <span class="brand__mark" aria-hidden="true">FA</span>
+      <span class="brand__name"><b>Findaid</b><span>다계층 목록 판정</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#input">목록</a>
+      <a href="#scorecard">판정</a>
+      <a href="#map">계층</a>
+      <a href="#fixes">할 일</a>
+      <a href="#report">보고서</a>
+      <a href="#method">기준</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">A finding aid is a map</p>
+      <h1 id="hero-title">이 목록은 기록을<br>찾아갈 수 있게 하는가</h1>
+      <p class="lede">다계층 기술(목록)을 그대로 넣으면 기록마다 여덟 신호 — 계층의 연결, 식별자, 제목, 연도 범위, 생산자, 범위와 내용, 접근조건, 수량과 완결 — 을 견주어 찾아갈 수 없는 자리를 행 번호로 짚습니다. 계층이 어긋나거나 부모가 사라진 건은 목록 위에 존재해도 서가에서 꺼낼 수 없습니다. 목록은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-bad" type="button">바로 판정하기</button>
+        <a class="btn ghost" href="#input">내 목록 넣기</a>
+        <a class="btn ghost" href="#method">판정 기준</a>
+      </div>
+      <ul class="proof">
+        <li><b>8</b><span>판정 신호</span></li>
+        <li><b>4</b><span>계층 수준</span></li>
+        <li><b>29</b><span>표본 행</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 목록 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 한빛기록관 지역 기록군</b>
+        <span>29행 · 4계층</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">F</span>
+          <span class="specimen__num">58.6</span>
+          <span class="specimen__unit">/ 100<br>지적 29건</span>
+        </div>
+        <ul class="axis-mini" aria-label="여덟 신호 가운데 넷">
+          <li data-on="0"><i></i>계층</li>
+          <li data-on="0"><i></i>식별자</li>
+          <li data-on="0"><i></i>범위와 내용</li>
+          <li data-on="0"><i></i>접근조건</li>
+        </ul>
+        <table class="mini">
+          <thead><tr><th>식별자</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td>HB-02-09-001</td><td>부모 없음</td></tr>
+            <tr><td>HB-03-02</td><td>계층 건너뜀</td></tr>
+            <tr><td>HB-01-01-003</td><td>제목 없음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="specimen__foot"><span>고아 <b>1</b></span><span>비공개 <b>4</b></span><span>높음 <b>17</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="sec" aria-labelledby="input-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 목록</p>
+      <h2 id="input-title">기술 목록을 그대로 넣으세요</h2>
+      <p class="sec__lede">머리글 한 줄과 기록마다 한 줄이면 됩니다. 쉼표와 탭을 모두 받고, 엑셀에서 복사한 표를 그대로 붙여넣어도 됩니다. 상위식별자가 같은 줄 아래로 묶어 계층을 읽고, 총류·계열·철·건의 순서를 확인합니다. 목록은 브라우저 안에서만 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>다계층 기술 목록</h3>
+        <span class="panel__note" id="input-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="file"><input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain"><span>목록 파일 고르기</span></label>
+        <button class="btn small ghost" id="sample-bad-2" type="button">표본 — 길이 끊긴 목록</button>
+        <button class="btn small ghost" id="sample-clean" type="button">표본 — 찾아갈 수 있는 목록</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="run-btn" type="button">판정하기</button>
+          <button class="btn small ghost" id="clear-btn" type="button">비우기</button>
+        </div>
+      </div>
+      <label class="visually-hidden" for="doc-text">다계층 기술 목록</label>
+      <textarea id="doc-text" cols="120" rows="14" spellcheck="false"></textarea>
+      <p class="hint" id="input-hint">머리글 예 — 계층, 식별자, 상위식별자, 제목, 생산자, 범위와 내용, 시작연도, 종료연도, 접근조건, 수량, 비고. 열 이름이 조금 달라도 알아보고, 없는 열은 건너뜁니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 판정</p>
+      <h2 id="score-title">길은 끊기지 않고 이어졌는가</h2>
+      <p class="sec__lede">신호별 점수는 기록별 충족 비율의 평균입니다. 여기에 높은 지적이 있는 기록의 비율만큼 감점을 적용합니다 — 부모가 사라졌거나 제목이 비어 있는 행이 하나라도 있으면 평균이 높아도 그 목록으로는 기록을 찾아갈 수 없기 때문입니다. 점수와 별도로, 높은 지적은 공개·이관 전에 반드시 고칩니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>목록 적합성 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <p class="penalty" id="penalty-note">—</p>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>여덟 신호</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="sec" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 계층</p>
+      <h2 id="map-title">어느 자리에서 길이 끊겼나</h2>
+      <p class="sec__lede">목록을 계층 그대로 펼칩니다. 들여쓰기 한 칸이 한 수준이고, 식별자 옆의 표시가 그 행의 수준입니다. 부모가 목록에 없는 행은 맨 아래가 아니라 <b>자기 자리를 잃은 채</b> 남습니다 — 그 행의 기록은 목록 위에 있어도 서가에서 꺼낼 수 없습니다.</p>
+    </div>
+
+    <ul class="kpis">
+      <li class="kpi"><b id="k-rows">0</b><span>행</span></li>
+      <li class="kpi"><b id="k-depth">0</b><span>최대 깊이</span></li>
+      <li class="kpi"><b id="k-orphans">0</b><span>부모 없음</span></li>
+      <li class="kpi"><b id="k-closed">0</b><span>비공개·부분공개</span></li>
+    </ul>
+
+    <div class="panel">
+      <div class="panel__head"><h3>수준별 평균 점수</h3><span class="panel__note" id="level-note">—</span></div>
+      <div class="sbar" id="level-chart" aria-live="polite"></div>
+      <ul class="legend">
+        <li data-k="ok"><i></i>90점 이상</li>
+        <li data-k="watch"><i></i>75–90점</li>
+        <li data-k="tight"><i></i>75점 미만</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>계층 목록</h3><span class="panel__note" id="tree-note">—</span></div>
+      <div class="table-scroll">
+        <table class="grid grid--tight" id="tree-table">
+          <thead><tr><th>식별자</th><th>제목</th><th>수준</th><th>연도</th><th>접근조건</th><th>하위</th><th>점수</th><th>판정</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint" id="tree-hint">—</p>
+    </div>
+  </div>
+</section>
+
+<section id="fixes" class="sec sec--alt" aria-labelledby="fixes-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 할 일</p>
+      <h2 id="fixes-title">이번에 이을 세 자리</h2>
+      <p class="sec__lede">점수를 가장 많이 잃은 신호부터 정합니다. 부모가 없는 행은 상위 기록을 찾아 다시 붙이거나, 새로 만든 철에 넣고 상위식별자를 고칩니다. 고친 뒤 같은 목록을 다시 넣어 점수와 부모 없음 건수가 어떻게 움직이는지 남기세요.</p>
+    </div>
+    <div class="fixes" id="fix-cards"></div>
+    <div class="panel">
+      <div class="panel__head"><h3>확인 목록</h3><span class="panel__note" id="fix-note">—</span></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(행 수, 계층 깊이, 적용한 규칙과 그 근거)을 함께 적습니다. 이 보고서는 목록을 고치지 않고, 목록 심의와 이관 회의에 올릴 근거만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec sec--alt" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 기준</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>계층은 상위에서 하위로만 흐른다</h3>
+        <p>「공공기록물 관리에 관한 법률」 제20조(기록물의 정리)와 제21조(기록물의 기술), 같은 법 시행령 제26조는 기록물을 출처와 원질서에 따라 정리하고 계층별로 기술하도록 합니다. 이 도구는 총류–계열–철–건의 네 수준을 신호로 삼아, 부모가 있는지, 부모의 수준이 한 단계 위인지, 최상위까지 거슬러 올라가는지를 봅니다. 식별자가 부모의 식별자로 시작하는지도 함께 확인합니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>찾아갈 수 없는 자리는 값으로 드러난다</h3>
+        <p>제목이 비었거나 ‘미정’으로 남아 있으면 그 기록은 검색되지 않습니다. 연도가 뒤집히거나 부모의 범위를 벗어나면 그 기록은 엉뚱한 시대에 놓입니다. 범위와 내용이 형제끼리 똑같으면 기술하지 않은 것이고, 비공개 부모 아래 공개 건이 있으면 공개 판정이 뒤집힌 것입니다. 수량과 실제 하위 건수가 다르면 목록에 없는 기록이 있거나 없는 기록이 적힌 것입니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>목록은 남지 않는다</h3>
+        <p>붙여넣은 목록은 브라우저 안에서만 읽고, 판정이 끝나면 아무것도 저장하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상 기관의 가상 기록물입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>이 도구는 목록에 적힌 값만 봅니다. 기록물이 실제로 그 서가에 있는지, 기술 내용이 기록의 내용과 맞는지, 접근조건이 법령에 맞는지는 확인하지 못합니다. 기관의 기술 규칙이 이 기준과 다르면 기관 규칙을 먼저 따르세요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Findaid</strong>
+        <p>다계층 기록물 기술(목록)을 계층·식별자·제목·연도 범위·생산자·범위와 내용·접근조건·수량의 여덟 신호로 판정하고, 찾아갈 수 없는 자리를 행 번호로 짚는 정적 페이지입니다. 목록을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/findaid">GitHub 저장소</a>
+        <a href="https://github.com/changgi/findaid/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/findaid/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 기준</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 목록을 셉니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>
